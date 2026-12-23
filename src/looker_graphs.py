@@ -3,6 +3,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.transforms import Bbox
 import pandas as pd
 import numpy as np
 from PIL import Image
@@ -29,6 +30,10 @@ def start(i,title,detail,metrics,legend):
     label(.04,.523,detail,14,navy,True)
     label(.958,.523,'FIXED SUMMARY ABOVE     /     INTERACTIVE DETAIL BELOW',10,'#526688',True,'right')
 def end(i):
+    # Markdown needs the plot alone. Looker Studio places its tables on the lower canvas.
+    if i < 7:
+        bounds = Bbox.from_extents(0, 7.5 * .565, 14, 7.5)
+        fig.savefig(dest/f'Summary0{i}.png', dpi=120, bbox_inches=bounds)
     fig.savefig(dest/f'Graph0{i}.png',dpi=150)
     plt.close(fig)
 c=load('city_profitability').sort_values('cm')

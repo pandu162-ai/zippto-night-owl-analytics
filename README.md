@@ -1,12 +1,12 @@
 # Zippto Night Owl | Should overnight delivery expand?
 
-[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [CFO memo](reports/cfo_memo.pdf) · [Analysis report](reports/final_report.pdf) · [Evidence guide](SUBMISSION.md)
+[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [CFO memo](reports/cfo_memo.pdf) · [Analysis report](reports/final_report.pdf) · [Dashboard guide](looker_studio/dashboard_layout.md) · [Evidence guide](SUBMISSION.md)
 
 Pandu Golla · [pandu162-ai](https://github.com/pandu162-ai) · Data Analyst (Gen AI)
 
 **Restore the delivery fee and test a smaller footprint in Bengaluru and Mumbai.** Across 56 nights, 29,343 deliveries generated ₹13.46 lakh before store costs. Opening 16 stores cost ₹20.61 lakh. The resulting ₹7.15 lakh loss represents ₹24.36 per delivery. The pilot would need 44,929 orders to break even at the observed mix and cost structure.
 
-![Night delivery trial summary and weekly contribution losses](looker_studio/panels/Graph01.png)
+![Night delivery trial summary and weekly contribution losses](looker_studio/panels/Summary01.png)
 
 ## Where should the pilot continue?
 
