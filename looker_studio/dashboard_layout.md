@@ -134,7 +134,7 @@ Sort by **affected** to inspect corrections. The 102,359 city variants and 102,2
 | Hyderabad | SHYD03 | 1,298 | −₹67,642 | 2,734 |
 | Gurugram | SGUR02 | 1,308 | −₹68,146 | 2,778 |
 
-Choose **Night** and a **City**, then sort by **Store** to compare hourly rows. The linked export contains full-trial store totals. The 12 official prompts were unavailable, so this page provides a store explorer and leaves the official answers pending.
+Choose **Night** and a **City**, then sort by **Store** to compare hourly rows. The linked export contains full-trial store totals. The report retains its store explorer. The [12 official answers and SQL](../reports/answer_table.md) are available separately.
 
 [All 16 stores](../reports/store_profitability.csv) · [Question worksheet](../notebooks/04_business_questions.ipynb)
 

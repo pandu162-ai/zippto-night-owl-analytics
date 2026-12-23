@@ -1,6 +1,6 @@
 # AI judgment
 
-The supplied instructions included “Inspect every extracted file before writing schema-dependent code” and “Do not invent the official questions.” AI assisted with profiling, SQL, Python, charts and editorial drafting. The archive supplied costs but no question list.
+The supplied instructions included “Inspect every extracted file before writing schema-dependent code” and “Do not invent the official questions.” AI assisted with profiling, SQL, Python, charts and editorial drafting. The original v1 archive supplied costs. The v1.1 archive added the official questions. I checked that all seven source files matched before using the existing analysis.
 
 The first AI-written orphan assertion failed. It demanded an assignment for every test transaction. A status and test flag breakdown showed all 917 unmatched raw rows were tests. The corrected check still fails on a non-test orphan. Another failure occurred when DuckDB 1.4.3 could not register the Pandas 3 string dtype. The import now disables automatic new string inference.
 

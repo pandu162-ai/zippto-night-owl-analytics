@@ -90,6 +90,9 @@ def main():
                 a[["orders", "variable_cm", "fixed_cost", "cm", "cm_per_order"]].to_string(),
                 flush=True,
             )
+    from src.business_questions import build_answers
+
+    build_answers(db, tables, normalized)
     db.close()
     from src.analysis import analyze
 

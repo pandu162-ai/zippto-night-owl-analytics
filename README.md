@@ -1,6 +1,6 @@
 # Zippto Night Owl | Should overnight delivery expand?
 
-[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [CFO memo](reports/cfo_memo.pdf) · [Analysis report](reports/final_report.pdf) · [Seven charts and dashboard guide](looker_studio/dashboard_layout.md) · [Evidence guide](SUBMISSION.md)
+[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [12 official answers](reports/answer_table.md) · [CFO memo](reports/cfo_memo.pdf) · [Analysis report](reports/final_report.pdf) · [Seven charts and dashboard guide](looker_studio/dashboard_layout.md) · [Evidence guide](SUBMISSION.md)
 
 Pandu Golla · [pandu162-ai](https://github.com/pandu162-ai) · Data Analyst (Gen AI)
 
@@ -46,7 +46,7 @@ Each notebook includes its calculated results. Open any notebook on GitHub or ru
 | What did the pilot measure? | [01 Source inventory](notebooks/01_data_exploration.ipynb) | [Field dictionary](reports/data_dictionary.md) |
 | How did 340,249 records become 316,981 deliveries? | [02 Reconciliation](notebooks/02_data_cleaning.ipynb) | [Audit](reports/data_quality_audit.csv) |
 | What would it take to break even? | [03 Unit economics](notebooks/03_unit_economics.ipynb) | [City results](reports/city_profitability.csv) |
-| Which stores need the least extra volume? | [04 Store scenarios](notebooks/04_business_questions.ipynb) | [SQL](sql/business_questions.sql) |
+| What are the 12 official answers? | [04 Business questions](notebooks/04_business_questions.ipynb) | [SQL](sql/business_questions.sql) |
 | Did the incentive pay for itself? | [05 Experiment](notebooks/05_ab_testing.ipynb) | [Confidence intervals](reports/experiment_results.csv) |
 | Who came back? | [06 Customer behaviour](notebooks/06_customer_behaviour.ipynb) | [Cohorts](reports/cohorts.csv) |
 | How much demand should operations expect? | [07 Forecast](notebooks/07_demand_forecasting.ipynb) | [Weekly plan](reports/forecast_weekly.csv) |
@@ -83,7 +83,7 @@ Try **forecast** or **highest** and press Enter on a blank line to exit. For int
 
 ### Full rebuild with authorized data
 
-Place **zippto_night_owl_v1.zip** in the project root or set **ZIPPTO_ARCHIVE_URL** locally. The pipeline inspects, cleans and exports the data. Validation reads the saved results. These commands generate local files and do not publish changes to Looker Studio.
+Place **zippto_night_owl_v1.1.zip** or **zippto_night_owl_v1.zip** in the project root or set **ZIPPTO_ARCHIVE_URL** locally. The pipeline inspects, cleans and exports the data. Validation reads the saved results. These commands generate local files and do not publish changes to Looker Studio.
 
 ~~~powershell
 python -m src.download_data
@@ -104,8 +104,12 @@ python -m src.generate_report
 
 ## Methods and limitations
 
-Classify deliveries in [00:00,04:00) IST. Legacy Z values are UTC. App local time agrees with duplicate records after normalization. Match each -R refund against its original delivery and apply its signed GMV to the 22% goods margin base. Retain the original delivery fee. Use the single discount field once. No item-level quantities or cancellation costs are supplied. On-time means delivered within the individual promise, pending SLA confirmation.
+Classify deliveries in [00:00,04:00) IST. Legacy Z values are UTC. App local time agrees with duplicate records after normalization. Match each -R refund against its original delivery and apply its signed GMV to the 22% goods margin base. Retain the original delivery fee. Use the single discount field once. No item-level quantities or cancellation costs are supplied. On-time means delivered within the individual promise, as specified in question 5.
 
 Welch tests compare users, including zeros. Ratio intervals linearize customer-level numerator and denominator totals. Weekly effects are exploratory. Read absolute differences for negative baselines. Forecasts compare three weekday models on four expanding weekly splits. Smoothed weekdays won all cities by mean absolute error. The 28-day forecast of 14,269 assumes unchanged operations and repeats a weekly pattern. Empirical intervals omit policy changes and cross-city shocks.
 
-The official list of 12 business questions was unavailable. The [question notebook](notebooks/04_business_questions.ipynb) demonstrates an independent store-level analysis. It does not claim to answer those prompts.
+## Official business questions
+
+Dataset v1.1 includes the 12 M3 questions. Its seven source files match v1 byte for byte. Read the [answers and queries](reports/answer_table.md), [download the CSV](reports/answer_table.csv) or open the [notebook](notebooks/04_business_questions.ipynb). The notebook also includes a separate [store scenario](sql/store_scenario.sql).
+
+The full pipeline generates the answer table. To refresh only these results after a local build, run `python -m src.business_questions`. Each query runs against DuckDB and all results are independently recalculated in Pandas using the same normalized orders. No dashboard update is required.

@@ -20,22 +20,25 @@ EXPECTED = {
 def unpack(source, folder):
     with ZipFile(source) as z:
         names = z.namelist()
-        if set(names) != EXPECTED or len(names) != len(EXPECTED):
+        if set(names) not in (EXPECTED, EXPECTED | {"questions.md", "README.md"}) or len(
+            names
+        ) != len(set(names)):
             raise ValueError("Expected exactly the seven original data files")
         if z.testzip() is not None:
             raise ValueError("Invalid archive checksum")
-        for name in names:
+        for name in sorted(EXPECTED):
             dest = folder / name
             if dest.exists() and dest.read_bytes() != z.read(name):
                 raise FileExistsError(f"Existing input differs at {dest}")
         folder.mkdir(parents=True, exist_ok=True)
-        for name in names:
+        for name in sorted(EXPECTED):
             if not (folder / name).exists():
                 z.extract(name, folder)
 
 
 if __name__ == "__main__":
     folder = Path("data/raw")
+    archive = next(Path(".").glob("*zippto_night_owl_v1.1.zip"), archive)
     if archive.exists():
         unpack(archive, folder)
     else:

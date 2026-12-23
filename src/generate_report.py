@@ -52,12 +52,14 @@ def page(title, section, a, b, detail):
     c.showPage()
 
 
-def generate():
+def generate(report_only=False):
     global c
     charts()
     totals = pd.read_csv(out / "city_profitability.csv")
     assert abs(totals.cm.sum() + 714893.0512) < 0.01 and totals.orders.sum() == 29343
-    c = Canvas(str(out / "cfo_memo.pdf"), pagesize=(595, 842))
+    from io import BytesIO
+
+    c = Canvas(BytesIO() if report_only else str(out / "cfo_memo.pdf"), pagesize=(595, 842))
     start("CFO Decision Memo – Zippto Night Owl", "28 SEP – 22 NOV 2026")
     text(44, 682, "Prepared by Pandu Golla    /    Eight-week launch review", 10, indigo, True)
     block(
@@ -193,15 +195,44 @@ def generate():
     block(
         157,
         "Reproducing the analysis",
-        "Run the download module, run_pipeline.py, validate.py and pytest as documented in README. The seven-page dashboard and aggregate tables are linked in the repository. The separate list of 12 assignment questions was unavailable for this analysis.",
+        "Run the download module, run_pipeline.py, validate.py and pytest as documented in README. The seven-page dashboard and aggregate tables are linked in the repository. The following pages cover all 12 questions from dataset v1.1. See reports/answer_table.md for SQL, assumptions and independent checks.",
     )
     c.showPage()
+    answers = pd.read_csv(out / "answer_table.csv")
+    assert answers.number.tolist() == list(range(1, 13))
+    for offset, title in [(0, "Orders, service and economics"), (6, "Customers, quality and lift")]:
+        start(title, f"M3   /   {offset + 1:02d} - {offset + 6:02d}")
+        text(
+            44,
+            689,
+            "Official questions   /   Dataset v1.1     •     Launch 28 September 2026     •     Night 00:00 to 04:00 IST",
+            10,
+            indigo,
+            True,
+        )
+        y = 658
+        for r in answers.iloc[offset : offset + 6].itertuples():
+            text(44, y, f"{r.number:02d}", 11, indigo, True)
+            for phrase, font, size, color in [
+                (r.official_question, "Helvetica-Bold", 11, navy),
+                (r.answer, "Helvetica-Bold", 11, indigo),
+                (r.interpretation, "Helvetica", 10, ink),
+            ]:
+                for line in simpleSplit(phrase, font, size, 470):
+                    text(75, y, line, size, color, font.endswith("Bold"))
+                    y -= 14
+                y -= 4
+            c.setStrokeColor("#E0E6F3")
+            c.line(44, y + 3, 551, y + 3)
+            y -= 19
+        assert y > 31, y
+        c.showPage()
     c.save()
     sheet = Image.new("RGB", (900, 1275), "#dddddd")
     i = 0
     for name in ["cfo_memo", "final_report"]:
         doc = pdf.PdfDocument(str(out / (name + ".pdf")))
-        assert len(doc) == (1 if name == "cfo_memo" else 6)
+        assert len(doc) == (1 if name == "cfo_memo" else 8)
         for p in doc:
             sheet.paste(p.render(scale=0.5).to_pil(), (300 * (i % 3), 425 * (i // 3)))
             i += 1
