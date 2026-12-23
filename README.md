@@ -83,6 +83,8 @@ Try **forecast** or **highest** and press Enter on a blank line to exit. For int
 
 ### Full rebuild with authorized data
 
+The [data guide](data/README.md) lists all seven source files, join keys, dates and reconciliation checks.
+
 Place **zippto_night_owl_v1.1.zip** or **zippto_night_owl_v1.zip** in the project root or set **ZIPPTO_ARCHIVE_URL** locally. The pipeline inspects, cleans and exports the data. Validation reads the saved results. These commands generate local files and do not publish changes to Looker Studio.
 
 ~~~powershell
