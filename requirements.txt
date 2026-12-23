@@ -1,0 +1,10 @@
+duckdb
+sqlglot
+reportlab
+pypdfium2
+scipy
+pandas
+numpy
+pytest
+matplotlib
+statsmodels

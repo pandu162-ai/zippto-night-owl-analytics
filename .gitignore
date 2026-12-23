@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.zip
+*.duckdb*
+.env*
+data/raw/
+data/processed/
+reports/
+assets/
+looker_studio/datasets/
+.pytest_cache/
+*.png
+.ipynb_checkpoints/
+local_lib/

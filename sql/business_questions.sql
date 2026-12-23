@@ -1,0 +1,1 @@
+-- Awaiting official question text. Run numbered queries against fact after approval of definitions.

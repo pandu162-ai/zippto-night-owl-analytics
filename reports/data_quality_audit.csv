@@ -1,0 +1,13 @@
+table,issue,method,original,affected,percent,action,final,validation
+orders,Exact repeats,All columns,340249,1133,0.3329914268667946,Collapse by normalized ID,316981,checked
+orders,Orphans customers,customer_id,340249,917,0.2695085070051639,Reject non-test orphans,316981,checked
+orders,Orphans stores,store_id,340249,0,0.0,Reject non-test orphans,316981,checked
+orders,Orphans riders,rider_id,340249,0,0.0,Reject non-test orphans,316981,checked
+orders,Orphans experiment_assignment,customer_id,340249,917,0.2695085070051639,Reject non-test orphans,316981,checked
+orders,City variants,Compare store city,340249,102359,30.083556454243805,Use store city,316981,checked
+orders,UTC records,Z suffix,340249,102224,30.043879629330284,Add 330 minutes,316981,checked
+orders,Duplicate IDs,Excess keys,340249,3702,1.088026709850727,Keep one after normalized comparison,316981,checked
+orders,Test records,Unique ID flag,340249,900,0.2645121660901281,Exclude,316981,checked
+orders,Refunds,Suffix and customer,340249,10005,2.9404935797019243,Subtract once from original GMV,316981,checked
+orders,Cancellations,Non-test status,340249,8661,2.545488745007333,Exclude from delivered economics,316981,checked
+orders,Window disagreement,15 minute promise vs IST hour,340249,0,0.0,Classify by IST,316981,checked
