@@ -1,5 +1,5 @@
 # Project status
 
-The audit, economics, randomized trial, customer analysis and forecast are implemented. All 15 local tests passed with the source database. The seven-page dashboard is public. The question-specific analysis remains open until the original prompts are supplied.
+The [review guide](SUBMISSION.md) links the public dashboard, reports, SQL and analysis notebooks. The [validation record](reports/validation_report.md) separates public checks from tests requiring the private archive.
 
-See the [review guide](SUBMISSION.md) for links to the deliverables.
+Mapping the analysis to the original 12 prompts remains open. See [scope and assumptions](BLOCKERS.md).

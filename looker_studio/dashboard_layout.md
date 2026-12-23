@@ -4,6 +4,8 @@
 
 **Should Zippto expand overnight delivery?** Hold expansion. Across 56 nights, deliveries contributed ₹13.46 lakh before store costs. Staffing and operating the stores cost ₹20.61 lakh, leaving a **₹7.15 lakh loss**. Test paid delivery in Bengaluru and Mumbai before expanding coverage.
 
+The figures below pair each chart with a supporting table from the published aggregates. Use the live report for filters and sorting.
+
 ## Start here
 
 The report opens with **316,981 deliveries** across 16 weeks. To reproduce the pilot, choose **Service → Night** and leave the other filters at All. The result should be **29,343 deliveries** and **−₹714,893.05** in contribution. Use **Reset** before comparing another segment.
@@ -18,7 +20,7 @@ The baseline covers 3 August–27 September 2026. The trial covers 28 September�
 
 ## 1. [Executive overview](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG)
 
-![Night contribution was negative in all eight trial weeks](panels/Summary01.png)
+![Night contribution was negative in all eight trial weeks](panels/Graph01.png)
 
 **Where is the loss concentrated?** Gurugram and Hyderabad account for about 78% of the loss. Bengaluru has the smallest loss per delivery.
 
@@ -35,7 +37,7 @@ Choose **City → Bengaluru** with Night selected to check 10,070 deliveries. Th
 
 ## 2. [Unit economics](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/p_oaebf3jhae)
 
-![Hourly contribution before and after store costs](panels/Summary02.png)
+![Hourly contribution before and after store costs](panels/Graph02.png)
 
 **Would shorter hours solve the loss?** Every hour earned a positive contribution before the store charge. Closing early improves the result only if the avoidable costs exceed the contribution lost.
 
@@ -52,7 +54,7 @@ Choose **Service → Night**, then select a **Store** or **Week**. The model dis
 
 ## 3. [A/B experiment](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/p_59nnh4jhae)
 
-![Weekly orders per 100 assigned customers by trial arm](panels/Summary03.png)
+![Weekly orders per 100 assigned customers by trial arm](panels/Graph03.png)
 
 **Did free delivery pay for itself?** The fee waiver increased orders per assigned user by 14.85%, but reduced variable contribution by ₹12.73 per user. The frequency advantage narrowed over the trial.
 
@@ -70,7 +72,7 @@ Difference means free delivery minus control. **pp** means percentage points. Th
 
 ## 4. [Customer behaviour](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/p_ruu9b5jhae)
 
-![Repeat purchase rate by first night order week](panels/Summary04.png)
+![Repeat purchase rate by first night order week](panels/Graph04.png)
 
 **Did customers form a daytime habit?** The randomized difference in daytime order changes was +0.039 orders per user. Its 95% interval spanned −0.011 to +0.089 (p = 0.125). The trial does not establish a lasting daytime effect.
 
@@ -87,7 +89,7 @@ Sort by **cohort**. Cohort 0 contains non-adopters. Retention measures the share
 
 ## 5. [Demand forecast](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/p_dmc7l5jhae)
 
-![Observed night orders and four-week forecast with approximate 95% interval](panels/Summary05.png)
+![Observed night orders and four-week forecast with approximate 95% interval](panels/Graph05.png)
 
 **How much demand should stores plan for?** The model projects **14,269 night orders** from 23 November through 20 December 2026 under unchanged coverage and pricing. Reforecast after a fee change.
 
@@ -104,7 +106,7 @@ Sort by **Date** to see the boundary between observed and projected demand. A bl
 
 ## 6. [Data quality](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/p_nw1gv5jhae)
 
-![Breakdown of the 23,268 excluded records](panels/Summary06.png)
+![Breakdown of the 23,268 excluded records](panels/Graph06.png)
 
 **How did 340,249 source rows become 316,981 deliveries?** The four steps below reconcile the delivery count. Refund adjustments still reduce the value of the original order.
 

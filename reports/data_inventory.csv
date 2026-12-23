@@ -1,0 +1,8 @@
+file,rows,columns,candidate_key,exact_duplicates,excess_keys,missing_cells
+cost_rider_by_hour.csv,24,2,hour,0,0,0
+cost_sheet.json,1,4,,0,0,0
+customers.csv,42000,3,customer_id,0,0,0
+experiment_assignment.csv,42000,3,customer_id,0,0,0
+orders.csv,340249,15,order_id,1133,3702,299820
+riders.csv,240,2,rider_id,0,0,0
+stores.csv,28,3,store_id,0,0,0

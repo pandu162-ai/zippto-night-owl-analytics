@@ -1,4 +1,6 @@
-name: Local logic
+name: Verify published analysis
+permissions:
+  contents: read
 on: [push, pull_request]
 jobs:
   checks:
@@ -8,5 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
+      - run: python -m src.looker_graphs

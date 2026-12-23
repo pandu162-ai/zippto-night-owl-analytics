@@ -1,4 +1,5 @@
 """Reconcile the published findings without access to individual orders."""
+
 from pathlib import Path
 
 import pandas as pd
@@ -29,6 +30,8 @@ def test_experiment_includes_customers_without_night_orders():
 
 def test_forecast_matches_city_rollup():
     forecast = pd.read_csv(REPORTS / "demand_forecast.csv")
+    assert forecast.date.min() == "2026-11-23" and forecast.date.max() == "2026-12-20"
+    assert forecast.low.le(forecast.high).all()
     daily = forecast.pivot(index="date", columns="city", values="forecast")
     assert daily.shape == (28, 5)
     assert not daily.isna().any().any()

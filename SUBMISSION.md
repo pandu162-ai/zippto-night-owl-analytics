@@ -11,4 +11,4 @@
 | Assess reliability | [Automated tests](tests) · [Validation](reports/validation_report.md) |
 | Review AI use | [Development log](reports/ai_development_log.md) · [Judgment and corrections](reports/ai_judgment.md) |
 
-The public dashboard keeps full-trial graphs fixed and lets viewers filter live operational results. Page seven contains a store explorer. The official 12 questions were unavailable, so their answers are pending.
+The public dashboard keeps full-trial graphs fixed and lets viewers filter live operational results. Page seven contains a store explorer. The [store scenario](notebooks/04_business_questions.ipynb) is independent work. The original 12 assignment questions were unavailable.

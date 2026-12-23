@@ -1,6 +1,6 @@
 # Zippto Night Owl | Should overnight delivery expand?
 
-[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [CFO memo](reports/cfo_memo.pdf) · [Analysis report](reports/final_report.pdf) · [Dashboard guide](looker_studio/dashboard_layout.md) · [Evidence guide](SUBMISSION.md)
+[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [CFO memo](reports/cfo_memo.pdf) · [Analysis report](reports/final_report.pdf) · [Seven charts and dashboard guide](looker_studio/dashboard_layout.md) · [Evidence guide](SUBMISSION.md)
 
 Pandu Golla · [pandu162-ai](https://github.com/pandu162-ai) · Data Analyst (Gen AI)
 
@@ -31,9 +31,25 @@ The [28-day forecast](reports/demand_forecast.csv) projects **14,269 night order
 
 ## Explore the evidence
 
+[![Verify published analysis](https://github.com/pandu162-ai/zippto-night-owl-analytics/actions/workflows/tests.yml/badge.svg)](https://github.com/pandu162-ai/zippto-night-owl-analytics/actions/workflows/tests.yml)
+
 1. Open the dashboard and choose **Night** under **Service** to reproduce the 29,343 deliveries in the eight-week trial. The default includes 316,981 deliveries across both periods and services.
 2. Review the [cost model](sql/unit_economics.sql), [experiment estimates](reports/experiment_results.csv) and [forecast backtests](reports/forecast_model_comparison.csv).
 3. Check the [data quality audit](reports/data_quality_audit.csv) and [validation notes](reports/validation_report.md). The [AI review](reports/ai_judgment.md) documents a failed assumption and its correction.
+
+### Notebook guide
+
+Each notebook includes its calculated results. Open any notebook on GitHub or run the cells in order with a Python 3.11 kernel.
+
+| Question | Notebook | Supporting evidence |
+|---|---|---|
+| What did the pilot measure? | [01 Source inventory](notebooks/01_data_exploration.ipynb) | [Field dictionary](reports/data_dictionary.md) |
+| How did 340,249 records become 316,981 deliveries? | [02 Reconciliation](notebooks/02_data_cleaning.ipynb) | [Audit](reports/data_quality_audit.csv) |
+| What would it take to break even? | [03 Unit economics](notebooks/03_unit_economics.ipynb) | [City results](reports/city_profitability.csv) |
+| Which stores need the least extra volume? | [04 Store scenarios](notebooks/04_business_questions.ipynb) | [SQL](sql/business_questions.sql) |
+| Did the incentive pay for itself? | [05 Experiment](notebooks/05_ab_testing.ipynb) | [Confidence intervals](reports/experiment_results.csv) |
+| Who came back? | [06 Customer behaviour](notebooks/06_customer_behaviour.ipynb) | [Cohorts](reports/cohorts.csv) |
+| How much demand should operations expect? | [07 Forecast](notebooks/07_demand_forecasting.ipynb) | [Weekly plan](reports/forecast_weekly.csv) |
 
 ## Reproduce the analysis
 
@@ -50,25 +66,33 @@ flowchart LR
   A --> R[ReportLab PDFs]
 ~~~
 
-Use Python 3.11. Run the commands below from the project root. The public repository includes aggregate results and fixture tests. To rebuild the full analysis, supply the authorized zippto_night_owl_v1.zip archive locally or set ZIPPTO_ARCHIVE_URL. Raw data and customer-level extracts are excluded.
+### Public review
+
+Run these commands from the repository root in PowerShell with Python 3.11. Tests cover all seven notebooks and the offline assistant. Private integration checks skip automatically when their inputs are absent.
 
 ~~~powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pytest -q
+python -m src.looker_graphs
+python -m chatbot.app
+~~~
 
-# Full rebuild with the authorized archive
+Try **forecast** or **highest** and press Enter on a blank line to exit. For interactive notebooks, install JupyterLab with **python -m pip install jupyterlab** and run **jupyter lab notebooks**.
+
+### Full rebuild with authorized data
+
+Place **zippto_night_owl_v1.zip** in the project root or set **ZIPPTO_ARCHIVE_URL** locally. The pipeline inspects, cleans and exports the data. Validation reads the saved results. These commands generate local files and do not publish changes to Looker Studio.
+
+~~~powershell
 python -m src.download_data
-python -m src.inspect_data
 python run_pipeline.py
 python validate.py
-python -m pytest -q
-python -m src.export_dashboard_data
 python -m src.looker_sources
+python -m pytest -q
 python -m src.looker_graphs
 python -m src.generate_report
-python -m chatbot.app
 ~~~
 
 - **src and sql** normalize source records, join assignment and cost tables, and build fact and users in data/processed/zippto.duckdb. Exports refresh with the pipeline or python -m src.export_dashboard_data.
@@ -84,4 +108,4 @@ Classify deliveries in [00:00,04:00) IST. Legacy Z values are UTC. App local tim
 
 Welch tests compare users, including zeros. Ratio intervals linearize customer-level numerator and denominator totals. Weekly effects are exploratory. Read absolute differences for negative baselines. Forecasts compare three weekday models on four expanding weekly splits. Smoothed weekdays won all cities by mean absolute error. The 28-day forecast of 14,269 assumes unchanged operations and repeats a weekly pattern. Empirical intervals omit policy changes and cross-city shocks.
 
-The official list of 12 business questions was unavailable. The [question notebook](notebooks/04_business_questions.ipynb) reserves that analysis for the exact prompts.
+The official list of 12 business questions was unavailable. The [question notebook](notebooks/04_business_questions.ipynb) demonstrates an independent store-level analysis. It does not claim to answer those prompts.
