@@ -207,7 +207,7 @@ def build_answers(db, tables, normalized, write=True):
         ],
     )
     if write:
-        result.to_csv(reports / "answer_table.csv", index=False)
+        result.to_csv(reports / "answer_table.csv", index=False, lineterminator="\n")
         (reports / "answer_table.md").write_text("\n".join(lines + details) + "\n", encoding="utf8")
     return result
 
