@@ -52,14 +52,12 @@ def page(title, section, a, b, detail):
     c.showPage()
 
 
-def generate(report_only=False):
+def generate():
     global c
     charts()
     totals = pd.read_csv(out / "city_profitability.csv")
     assert abs(totals.cm.sum() + 714893.0512) < 0.01 and totals.orders.sum() == 29343
-    from io import BytesIO
-
-    c = Canvas(BytesIO() if report_only else str(out / "cfo_memo.pdf"), pagesize=(595, 842))
+    c = Canvas(str(out / "final_report.pdf"), pagesize=(595, 842))
     start("CFO Decision Memo – Zippto Night Owl", "28 SEP – 22 NOV 2026")
     text(44, 682, "Prepared by Pandu Golla    /    Eight-week launch review", 10, indigo, True)
     block(
@@ -95,8 +93,6 @@ def generate(report_only=False):
         "Track paid demand, delivery promises and avoidable costs by store for four weeks. Require positive site contribution before expansion. Confirm refund policy and measure retention after incentives end.",
     )
     c.showPage()
-    c.save()
-    c = Canvas(str(out / "final_report.pdf"), pagesize=(595, 842))
     start("Should Zippto keep delivering at night?", "DECISION REPORT")
     text(44, 643, "A busy night can still lose money", 26, red, True)
     block(
@@ -307,13 +303,11 @@ def generate(report_only=False):
     c.showPage()
     c.save()
     sheet = Image.new("RGB", (900, 1700), "#dddddd")
-    i = 0
-    for name in ["cfo_memo", "final_report"]:
-        doc = pdf.PdfDocument(str(out / (name + ".pdf")))
-        assert len(doc) == (1 if name == "cfo_memo" else 11)
-        for p in doc:
-            sheet.paste(p.render(scale=0.5).to_pil(), (300 * (i % 3), 425 * (i // 3)))
-            i += 1
+    with pdf.PdfDocument(str(out / "final_report.pdf")) as doc:
+        assert len(doc) == 12
+        assert "CFO Decision Memo" in doc[0].get_textpage().get_text_range()
+        for i, page_view in enumerate(doc):
+            sheet.paste(page_view.render(scale=0.5).to_pil(), (300 * (i % 3), 425 * (i // 3)))
     sheet.save(out / "proof.png")
 
 

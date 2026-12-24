@@ -1,6 +1,6 @@
 # Zippto Night Owl | Should overnight delivery expand?
 
-[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [12 official answers](reports/answer_table.md) · [CFO memo](reports/cfo_memo.pdf) · [Analysis report](reports/final_report.pdf) · [Seven charts and dashboard guide](looker_studio/dashboard_layout.md) · [Evidence guide](SUBMISSION.md)
+[Seven-page dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [12 official answers](reports/answer_table.md) · [Report with CFO memo](reports/final_report.pdf) · [Seven charts and dashboard guide](looker_studio/dashboard_layout.md) · [Evidence guide](SUBMISSION.md)
 
 Pandu Golla · [pandu162-ai](https://github.com/pandu162-ai) · Data Analyst (Gen AI)
 
@@ -8,7 +8,7 @@ Pandu Golla · [pandu162-ai](https://github.com/pandu162-ai) · Data Analyst (Ge
 
 ![Night delivery trial summary and weekly contribution losses](looker_studio/panels/Summary01.png)
 
-[Open the 11-page decision report](https://github.com/pandu162-ai/zippto-night-owl-analytics/raw/refs/heads/main/reports/final_report.pdf) · [Download the one-page memo](reports/cfo_memo.pdf)
+[Open the 12-page decision report](https://github.com/pandu162-ai/zippto-night-owl-analytics/raw/refs/heads/main/reports/final_report.pdf)
 
 ## Where should the pilot continue?
 
@@ -114,7 +114,7 @@ python -m src.generate_report
 ~~~
 
 - **src and sql** normalize source records, join assignment and cost tables, and build fact and users in data/processed/zippto.duckdb. Exports refresh with the pipeline or python -m src.export_dashboard_data.
-- **reports and assets/charts** contain local findings, CFO memo, analysis report and charts. PDF narrative is specific to the supplied snapshot. Validate again if the inputs change.
+- **reports and assets/charts** contain local findings, the report with its opening CFO memo and charts. PDF narrative is specific to the supplied snapshot. Validate again if the inputs change.
 - **notebooks** contain seven review notebooks for the exported tables. Open with a Python Jupyter kernel.
 - **looker_studio** contains the dashboard link, graphical summaries, [field definitions](looker_studio/calculated_fields.md) and [page configuration](looker_studio/dashboard_layout.md). Keep the trial statistics independent of delivery filters.
 - **tests** includes fixture checks and local integration checks. CI omits private data.

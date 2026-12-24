@@ -1,6 +1,6 @@
 # Zippto Night Owl | Dashboard guide
 
-[Open the seven-page report](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [Read the CFO memo](../reports/cfo_memo.pdf) · [Download the analysis](../reports/final_report.pdf)
+[Open the seven-page report](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG) · [Read the report with CFO memo](../reports/final_report.pdf)
 
 **Should Zippto expand overnight delivery?** Hold expansion. Across 56 nights, deliveries contributed ₹13.46 lakh before store costs. Staffing and operating the stores cost ₹20.61 lakh, leaving a **₹7.15 lakh loss**. Test paid delivery in Bengaluru and Mumbai before expanding coverage.
 
