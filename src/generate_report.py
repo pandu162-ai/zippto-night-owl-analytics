@@ -97,18 +97,26 @@ def generate(report_only=False):
     c.showPage()
     c.save()
     c = Canvas(str(out / "final_report.pdf"), pagesize=(595, 842))
-    start("Are late-night orders paying off?", "DECISION REPORT")
-    text(44, 643, "INR 7.15 lakh lost in eight weeks", 26, red, True)
+    start("Should Zippto keep delivering at night?", "DECISION REPORT")
+    text(44, 643, "A busy night can still lose money", 26, red, True)
     block(
         587,
-        "Decision for the launch team",
-        "Narrow overnight coverage and restore the delivery fee. More orders cannot justify a wider rollout unless they cover the overnight store bill. The trial does not establish a lasting daytime habit.",
+        "What 29,343 deliveries taught us",
+        "Customers came back. Of the 8,968 people who tried night delivery, 7,687 ordered again. Yet every city lost money. Keeping 16 stores open overnight cost INR 7.15 lakh more than the orders contributed over eight weeks. That works out to a loss of INR 24.36 per delivery.",
     )
     chart("cm", 271)
     block(
         207,
-        "Study scope",
-        "Four cities, 16 enabled stores and 42,000 assigned customers. Eight baseline weeks begin 3 August 2026. The trial runs 28 September through 22 November, midnight to 4 AM IST. The dashboard separates fixed trial summaries from live operational totals.",
+        "Where I would test paid delivery",
+        "Start in Bengaluru, where the average loss was INR 4.69 per order, then test a smaller service area in Mumbai. Gurugram and Hyderabad together account for 78% of the loss. Check whether nearby stores can cover those customers without slowing deliveries before closing any site.",
+    )
+    text(
+        44,
+        78,
+        "Pandu Golla     /     Pilot review     /     28 September to 22 November 2026     /     All amounts in INR",
+        10,
+        indigo,
+        True,
     )
     c.showPage()
     page(
@@ -117,8 +125,8 @@ def generate(report_only=False):
         "bridge",
         "break_even_orders",
         (
-            "A positive basket contribution is only the first hurdle",
-            "Recognized revenue equals 22% of GMV less discounts and matched refunds inside the calculation, plus fees. Night riders cost INR 58 and packaging INR 7 per delivery. Allocate INR 2,300 per enabled store-night evenly over its deliveries. Break-even holds mix and capacity constant.",
+            "What it would take to break even",
+            "After discounts and refunds, Zippto earns 22% of the goods value plus the delivery fee. Each night delivery costs INR 58 for the rider and INR 7 for packaging. That left INR 13.46 lakh to pay a store bill of INR 20.61 lakh. At the same mix, covering that bill would take 44,929 orders, 53% more than the pilot delivered.",
         ),
     )
     page(
@@ -127,15 +135,15 @@ def generate(report_only=False):
         "weekly",
         "heat",
         (
-            "Avoid treating allocated costs as savings",
-            "The busiest hour carries the most overhead. From 3 to 4 AM, the loss per order peaks at INR 25.10. All four hours contribute before the fixed charge. Test closures only against costs that actually disappear.",
+            "Would closing earlier save money?",
+            "Midnight to 1 AM looks expensive because it handles the most orders. It lost INR 296,821 after its share of store costs, yet contributed INR 563,983 before them. The 3 AM hour lost the most per order at INR 25.10. Before cutting either hour, ask what share of the INR 2,300 nightly store bill would actually disappear.",
         ),
     )
-    start("The fee waiver buys frequency", "EXPERIMENT")
+    start("What did free delivery buy?", "EXPERIMENT")
     block(
         665,
-        "Intention to treat",
-        "All 21,098 treatment and 20,902 control customers count, including non-buyers. Assignment split p = .339, city mix p = .492 and baseline orders p = .826. Conversion means at least one delivered night order. Repeat means at least two.",
+        "More orders from the same audience",
+        "With free delivery, customers placed 14.85% more night orders per assigned user. The extra orders still left Zippto INR 12.73 worse off per user before store costs. I included all 21,098 people offered free delivery and all 20,902 controls, even those who never ordered.",
     )
     for i, row in enumerate(
         [
@@ -152,8 +160,8 @@ def generate(report_only=False):
             text(x, 550 - i * 27, s, 10, navy, i == 0)
     block(
         332,
-        "The frequency advantage faded",
-        "The treatment effect in weeks 5–8 fell by 0.048 orders per user relative to weeks 1–4 (95% interval -0.064 to -0.032). A randomized holdout after the waiver ends would distinguish habit from promotional demand.",
+        "The early lift faded",
+        "In the first four weeks, the free group placed 0.072 more orders per user than the paid group. In the last four, the gap was just 0.024. The decline was 0.048 orders per user (95% interval 0.032 to 0.064). A follow-up after the offer ends would show how much of that demand lasts.",
     )
     block(
         214,
@@ -167,8 +175,8 @@ def generate(report_only=False):
         "habit",
         "forecast",
         (
-            "Treat adoption as a selection effect until tested",
-            "The randomized change in daytime orders was +0.039 per user (95% interval -0.011 to 0.089). Adopters self-select. Next month projects 14,269 night orders if the fee mix persists. Smoothed weekdays beat weekly repeats and weekday means on rolling MAE. Four weekly holdouts give limited evidence for longer horizons. Residual draws assume independence.",
+            "Did the habit carry over into daytime?",
+            "Night buyers already ordered slightly more during the day before launch. Their daytime orders fell from 3.454 to 3.439 per person. The randomized comparison also gives little evidence of a daytime benefit (+0.039 orders, p = 0.125). Plan for about 14,269 night deliveries over four weeks only if prices and coverage stay the same.",
         ),
     )
     start("How to verify the findings", "METHODS")
@@ -180,7 +188,7 @@ def generate(report_only=False):
     block(
         531,
         "Time and service",
-        "Convert UTC markers to IST. App wall times align with duplicate UTC events and the 15-minute night promise. Using delivery within the recorded promise, 23,566 of 29,343 night orders were on time. Confirm that definition, cancellation costs and proportional refund accounting before sign-off.",
+        "The baseline starts on 3 August 2026. The trial runs from 28 September to 22 November. I converted 102,224 UTC rows to IST and kept app times local. Of the deliveries between midnight and 4 AM, 23,566 met their promised time. Cancellation costs were unavailable.",
     )
     block(
         405,
@@ -190,7 +198,7 @@ def generate(report_only=False):
     block(
         274,
         "Ask the data",
-        "Optional local Ollama selects reviewed SQL over aggregate tables. An exact allowlist, SQL parsing, restricted DuckDB connection and timer constrain execution. Deterministic routing handles known questions without a model.",
+        "The assistant can use Ollama to select a reviewed query. DuckDB reads aggregate tables with external access disabled. All seven offline questions returned the expected queries and results. The model connection was tested with simulated responses only.",
     )
     block(
         157,
@@ -227,12 +235,82 @@ def generate(report_only=False):
             y -= 19
         assert y > 31, y
         c.showPage()
+    start("How much can we trust the result?", "METHODS")
+    block(
+        668,
+        "From original records to published results",
+        "Seven source files feed the analysis. Pandas checks keys, fixes time zones and matches refunds. DuckDB builds one row per delivery and one row per assigned user. Only aggregate tables feed the public charts, report and local assistant.",
+    )
+    block(
+        545,
+        "Were the two groups comparable?",
+        "The assignment split (p = 0.339), city mix (p = 0.492) and baseline order counts (p = 0.826) showed no clear imbalance. Two-proportion tests found little evidence of a conversion gain (p = 0.377). Repeat purchases rose 1.34 percentage points across all assigned users (p < 0.001).",
+    )
+    block(
+        415,
+        "Why the repeat rate needs context",
+        "The 85.72% repeat rate counts only night buyers. Those customers chose to try the service. Before launch, their weekly daytime orders averaged 0.431 in the first four weeks and 0.432 in the next four. Other customers averaged about 0.425 in both periods. Similar trends cannot rule out differences in customer needs.",
+    )
+    block(
+        280,
+        "What the forecast can tell us",
+        "With only eight weeks of data, I tested three simple weekday models on four successive weeks using only earlier orders. The weighted weekday average had the smallest mean absolute error in each city. The first forecast week starts 23 November with 3,567 expected orders and an approximate 95% range of 3,380 to 3,631.",
+    )
+    block(
+        144,
+        "What would change the recommendation?",
+        "Run a four-week paid pilot. Keep a comparison group, monitor delivery promises and track each store's actual costs. Expand only where paid orders cover the night shift and customers still return.",
+    )
+    c.showPage()
+    start("Explore the pilot results", "DASHBOARD")
+    url = Path("looker_studio/dashboard_url.txt").read_text().strip()
+    text(44, 685, "Open the public seven-page dashboard", 12, indigo, True)
+    c.linkURL(url, (44, 680, 315, 700), relative=0)
+    c.drawImage("looker_studio/screenshots/report1.png", 44, 312, width=507, height=353)
+    block(
+        278,
+        "Why the two order counts differ",
+        "The top chart covers the eight-week night pilot. The live totals below it start with all 316,981 deliveries across both periods. Choose Night under Service to see the 29,343 overnight deliveries. The upper chart stays fixed when you change the filters.",
+    )
+    block(
+        147,
+        "Check the evidence",
+        "Use the city table to compare sites, then open Unit economics to inspect individual hours. The next link opens the SQL, assumptions and checks for all twelve questions.",
+    )
+    text(44, 69, "Read the twelve answers and their SQL", 11, indigo, True)
+    c.linkURL(
+        "https://github.com/pandu162-ai/zippto-night-owl-analytics/blob/main/reports/answer_table.md",
+        (44, 65, 305, 82),
+        relative=0,
+    )
+    c.showPage()
+    start("What an hour costs", "DASHBOARD")
+    c.drawImage("looker_studio/screenshots/report2.png", 44, 328, width=507, height=353)
+    block(
+        290,
+        "Read the bars in pairs",
+        "The green bars show what each hour earned after paying riders and packaging. The red bars include its share of keeping stores open. The gap matters when deciding whether to shorten a shift or close a location.",
+    )
+    block(
+        168,
+        "The decision",
+        "Restore the fee in a smaller test. Bengaluru is closest to breaking even, and Mumbai is the next place to test. Before changing coverage in Gurugram or Hyderabad, verify which costs would actually fall and whether nearby stores can meet the same delivery promises.",
+    )
+    text(
+        44,
+        65,
+        "Public Looker Studio screenshots   /   Executive overview and Unit economics",
+        9,
+        indigo,
+        True,
+    )
+    c.showPage()
     c.save()
-    sheet = Image.new("RGB", (900, 1275), "#dddddd")
+    sheet = Image.new("RGB", (900, 1700), "#dddddd")
     i = 0
     for name in ["cfo_memo", "final_report"]:
         doc = pdf.PdfDocument(str(out / (name + ".pdf")))
-        assert len(doc) == (1 if name == "cfo_memo" else 8)
+        assert len(doc) == (1 if name == "cfo_memo" else 11)
         for p in doc:
             sheet.paste(p.render(scale=0.5).to_pil(), (300 * (i % 3), 425 * (i // 3)))
             i += 1

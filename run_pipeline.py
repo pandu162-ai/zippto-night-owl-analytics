@@ -97,6 +97,9 @@ def main():
     from src.analysis import analyze
 
     analyze(f, u)
+    from src.experiment_checks import export_checks
+
+    export_checks()
     from src.forecast import forecast
 
     forecast(night)

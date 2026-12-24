@@ -8,6 +8,8 @@ Pandu Golla · [pandu162-ai](https://github.com/pandu162-ai) · Data Analyst (Ge
 
 ![Night delivery trial summary and weekly contribution losses](looker_studio/panels/Summary01.png)
 
+[Open the 11-page decision report](https://github.com/pandu162-ai/zippto-night-owl-analytics/raw/refs/heads/main/reports/final_report.pdf) · [Download the one-page memo](reports/cfo_memo.pdf)
+
 ## Where should the pilot continue?
 
 | City | Orders | Contribution | Per order | Next step |
@@ -36,6 +38,20 @@ The [28-day forecast](reports/demand_forecast.csv) projects **14,269 night order
 1. Open the dashboard and choose **Night** under **Service** to reproduce the 29,343 deliveries in the eight-week trial. The default includes 316,981 deliveries across both periods and services.
 2. Review the [cost model](sql/unit_economics.sql), [experiment estimates](reports/experiment_results.csv) and [forecast backtests](reports/forecast_model_comparison.csv).
 3. Check the [data quality audit](reports/data_quality_audit.csv) and [validation notes](reports/validation_report.md). The [AI review](reports/ai_judgment.md) documents a failed assumption and its correction.
+
+### What a reviewer sees in Looker Studio
+
+![Signed-out view of the executive overview with weekly losses, city bars and all-service totals](looker_studio/screenshots/report1.png)
+
+[View the hourly economics screenshot](looker_studio/screenshots/report2.png) · [Explore the live dashboard](https://datastudio.google.com/reporting/7730e4b4-3cfd-40d4-8e81-0f068579bfe1/page/ZxwFG)
+
+[View all seven signed-out screenshots](looker_studio/screenshots/README.md). The seven chart exports in the page guide pair the same findings with supporting tables for offline review. The navy summaries are fixed. Live controls affect the operational totals and compatible detail tables.
+
+### Supporting checks
+
+- [Two-proportion tests](reports/proportion_checks.csv) compare conversion and repeat purchases across randomized groups.
+- [Daytime comparison](reports/daytime_comparison.csv) compares night buyers and other users over both eight-week periods. Night buyers started at 3.454 daytime orders per person and finished at 3.439. Others moved from 3.399 to 3.437. Selection into night use limits causal interpretation.
+- [Chatbot evaluation](reports/chatbot_evaluation.md) shows seven example questions, the SQL and the answers. Run `python -m chatbot.evaluate` to reproduce the offline evaluation. A live Ollama model was not available for testing.
 
 ### Notebook guide
 

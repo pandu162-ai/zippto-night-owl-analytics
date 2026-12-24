@@ -112,11 +112,32 @@ def answer(question):
             rows = db.execute(validate(sql)).fetchmany(20)
         finally:
             timer.cancel()
-    if k == "decision":
-        label += " — " + (
-            "review losses before expanding" if rows[0][0] < 0 else "preserve positive contribution"
-        )
-    return question, mode, sql, rows, label
+    if not rows:
+        raise ValueError("No results in the selected aggregate.")
+    return question, mode, sql, rows, explain(k, rows)
+
+
+def explain(key, rows):
+    """Use only the executed query output for the narrative."""
+    row = rows[0]
+    if key in ("best", "worst"):
+        rank = "highest" if key == "best" else "lowest"
+        return f"{row[0]} had the {rank} total night contribution at INR {row[1]:,.2f}."
+    if key == "hour":
+        return f"The hour starting at {row[0]:02d}:00 IST had the lowest contribution (INR {row[1]:,.2f}). Avoidable costs determine whether closing saves money."
+    if key == "free":
+        return f"Free delivery changed variable contribution by INR {row[2]:+.2f} per assigned user (95% interval {row[3]:.2f} to {row[4]:.2f}). This excludes shared store costs."
+    if key == "week":
+        return f"The first forecast week starts {row[0]}. Expect {row[1]:,.0f} night deliveries (approximate 95% range {row[2]:,.0f} to {row[3]:,.0f}) if service stays unchanged."
+    if key == "habit":
+        changes = {arm: post - pre for adopted, arm, pre, post in rows if adopted}
+        return f"Among night buyers, daytime orders per user changed by {changes['control']:+.3f} in control and {changes['free_delivery']:+.3f} with free delivery. Customers chose whether to adopt, so these changes cannot establish causality."
+    decision = (
+        "Test a smaller paid pilot before expanding."
+        if row[0] < 0
+        else "Review store performance before expanding."
+    )
+    return f"Night contribution after store costs was INR {row[0]:,.2f}. {decision}"
 
 
 if __name__ == "__main__":
